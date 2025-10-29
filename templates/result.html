@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Image Similarity Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Image Similarity Result</h1>
+
+        <div class="image-box">
+            <div>
+                <h3>Image 1</h3>
+                <img src="{{ url_for('static', filename=image1) }}" alt="Uploaded Image 1">
+            </div>
+            <div>
+                <h3>Image 2</h3>
+                <img src="{{ url_for('static', filename=image2) }}" alt="Uploaded Image 2">
+            </div>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: {{ similarity }}%;"></div>
+        </div>
+
+        <h2 class="score">Similarity Score: {{ similarity }}%</h2>
+
+        <p class="explanation">
+            {% if similarity >= 90 %}
+                These images are almost identical.
+            {% elif similarity >= 70 %}
+                These images show strong similarity with few differences.
+            {% elif similarity >= 40 %}
+                These images show moderate similarity. Some features overlap but with visible differences.
+            {% else %}
+                These images are largely different with minimal resemblance.
+            {% endif %}
+        </p>
+
+        <a href="/" class="back-btn">Compare Again</a>
+    </div>
+</body>
+</html>

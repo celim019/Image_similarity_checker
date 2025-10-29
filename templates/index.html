@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Images</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🖼 Image Similarity Checker</h1>
+        <p>Upload two images below to check how similar they are.</p>
+
+        <form method="POST" action="/compare" enctype="multipart/form-data">
+            <div class="upload-box">
+                <label>Select Image 1</label>
+                <input type="file" name="image1" required>
+            </div>
+            <div class="upload-box">
+                <label>Select Image 2</label>
+                <input type="file" name="image2" required>
+            </div>
+
+            <button type="submit" class="btn">Compare Images</button>
+        </form>
+    </div>
+</body>
+</html>
